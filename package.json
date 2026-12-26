@@ -56,7 +56,8 @@
     "test": "vitest run",
     "size": "node scripts/size.mjs",
     "prepack": "npm run build",
-    "demo": "node scripts/serve.mjs"
+    "demo": "npm run build:site && node scripts/serve.mjs",
+    "build:site": "npm run build && node scripts/build-site.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

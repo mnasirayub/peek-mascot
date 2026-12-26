@@ -3,102 +3,848 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>peek-mascot demo</title>
+    <title>peek-mascot · a little character that looks back</title>
+    <meta
+      name="description"
+      content="Cute mascots that follow your cursor and react when poked. About 7 KB, zero dependencies. Works in Angular, React, Vue and plain HTML."
+    />
+    <meta name="theme-color" content="#ffce2e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="peek-mascot · a little character that looks back" />
+    <meta
+      property="og:description"
+      content="Cute mascots that follow your cursor and react when poked. About 7 KB, zero dependencies."
+    />
+    <meta property="og:image" content="./og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
       :root {
-        --ink: #1b1a22;
-        --paper: #f6f4ef;
-        --card: #ffffff;
+        --sun: #ffce2e;
+        --sun-deep: #f5b800;
+        --ink: #1a1b4b;
+        --paper: #fff8e1;
+        --tomato: #f0483e;
+        --ink-soft: rgb(26 27 75 / 0.68);
+        --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+        --gutter: clamp(20px, 5vw, 72px);
         color-scheme: light;
       }
-      * { box-sizing: border-box; }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-        background: var(--paper);
+        font: 400 17px/1.5 var(--display);
+        background: var(--sun);
         color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      main { max-width: 920px; margin: 0 auto; padding: 56px 16px 96px; }
-      h1 { font: 700 44px/1.1 ui-monospace, 'Cascadia Code', Consolas, monospace; letter-spacing: -0.03em; margin: 8px 0 12px; }
-      p.lead { max-width: 46ch; font-size: 19px; color: #5d5a66; margin: 0 0 40px; }
-      h2 { font-size: 22px; margin: 48px 0 16px; }
-      h2 small { font-weight: 400; font-size: 14px; color: #5d5a66; }
-      .card { cursor: pointer; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
-      .card {
-        background: var(--card);
-        border-radius: 18px;
-        padding: 14px 8px 10px;
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      peek-mascot::part(button):focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 2px;
+        border-radius: 20px;
+      }
+
+      /* ---------- top bar ---------- */
+
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px var(--gutter) 0;
+      }
+
+      .wordmark {
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+
+      .bar nav {
+        display: flex;
+        gap: 22px;
+        font-weight: 600;
+        font-size: 16px;
+      }
+
+      .bar nav a {
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+      }
+
+      /* ---------- hero ---------- */
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: min(100svh, 900px);
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        box-shadow: 0 1px 0 rgb(0 0 0 / 0.05);
       }
-      .card code { font-size: 13px; color: #5d5a66; }
-      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      button.act {
-        font: inherit;
-        padding: 8px 14px;
+
+      .hero-body {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: center;
+        gap: 24px;
+        padding: 28px var(--gutter) 170px;
+      }
+
+      h1 {
+        margin: 0;
+        font-weight: 800;
+        font-size: clamp(64px, 12.5vw, 188px);
+        line-height: 0.86;
+        letter-spacing: -0.055em;
+        font-variation-settings: 'opsz' 96;
+      }
+
+      .lead {
+        max-width: 34ch;
+        margin: 28px 0 0;
+        font-size: clamp(18px, 1.55vw, 23px);
+        line-height: 1.38;
+        font-weight: 500;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .install {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 6px 6px 6px 20px;
         border-radius: 999px;
-        border: 1px solid rgb(0 0 0 / 0.15);
-        background: var(--card);
+        background: var(--ink);
+        color: var(--paper);
+        font: 600 16px/1 var(--mono);
+      }
+
+      .install button {
+        font: 700 14px/1 var(--display);
+        padding: 12px 16px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--sun);
+        color: var(--ink);
         cursor: pointer;
       }
-      button.act:hover { border-color: rgb(0 0 0 / 0.4); }
-      #log { font: 13px ui-monospace, Consolas, monospace; color: #5d5a66; min-height: 1.5em; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <peek-mascot id="hero" sheets="./mascots" character="tv" size="200"></peek-mascot>
-      <h1>peek-mascot</h1>
-      <p class="lead">A tiny mascot that watches your cursor. Move the pointer around, then poke one. Poke it four times fast.</p>
 
-      <h2>Painted characters <small>(sprite sheets, <code>sheets="./mascots"</code>)</small></h2>
-      <div class="grid" id="painted"></div>
+      .install button:hover {
+        background: var(--paper);
+      }
 
-      <h2>Styles</h2>
-      <div class="grid" id="styles"></div>
+      .ghost {
+        display: inline-flex;
+        padding: 15px 22px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1;
+        text-decoration: none;
+      }
 
-      <h2>Reactions</h2>
-      <div class="row" id="reactions"></div>
-      <p id="log"></p>
+      .ghost:hover {
+        background: var(--ink);
+        color: var(--sun);
+      }
 
-    </main>
+      .star {
+        justify-self: center;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
 
-    <script src="../dist/peek-mascot.global.js"></script>
-    <script>
-      const PAINTED = 'bear bunny cat deer dino fox frog hamster hedgehog koala mouse otter owl panda penguin pug raccoon redpanda sheep sloth tiger afro astronaut bald ballerina beard builder cap chef glasses grandpa granny hijabi nurse pirate scientist sikh skater wizard clockwork crt cube drone gearbot knight lantern postbot radio robot droid rocket scout toaster tv'.split(' ')
-      const STYLES = ['fox', 'fox-ink', 'fox-sketch', 'fox-riso', 'fox-paper', 'fox-pixel', 'panda-paper', 'granny-paper', 'hijabi-paper', 'knight-paper', 'postbot-paper']
-      const paint = (target, names) => {
-        for (const name of names) {
-          const card = document.createElement('div')
-          card.className = 'card'
-          card.innerHTML = '<peek-mascot sheets="./mascots" character="' + name + '" size="104"></peek-mascot><code>' + name + '</code>'
-          card.addEventListener('click', () => {
-            hero.setAttribute('sheets', './mascots')
-            hero.setAttribute('character', name)
-          })
-          document.getElementById(target).append(card)
+      .star::before {
+        content: '';
+        position: absolute;
+        width: 86%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--paper);
+      }
+
+      .star peek-mascot {
+        position: relative;
+      }
+
+      .hint {
+        position: absolute;
+        right: 2%;
+        top: 4%;
+        rotate: 8deg;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--tomato);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+
+      /* The signature: a row of characters peeking over the edge of the next section. */
+      .peekers {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 clamp(8px, 3vw, 48px);
+        pointer-events: none;
+      }
+
+      .peekers peek-mascot {
+        pointer-events: auto;
+        flex: none;
+        margin-bottom: -34px;
+        animation: rise 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+        animation-delay: calc(var(--i) * 70ms + 250ms);
+      }
+
+      .peekers peek-mascot:nth-child(even) {
+        margin-bottom: -52px;
+      }
+
+      @keyframes rise {
+        from {
+          translate: 0 110%;
         }
       }
 
-      const hero = document.getElementById('hero')
-      paint('painted', PAINTED)
-      paint('styles', STYLES)
-      const row = document.getElementById('reactions')
-      for (const reaction of ['blink', 'heart', 'sparkle', 'delighted', 'dizzy', 'sleepy', 'surprised', 'bashful']) {
-        const button = document.createElement('button')
-        button.className = 'act'
-        button.textContent = reaction
-        button.addEventListener('click', () => hero.react(reaction, 1600))
-        row.append(button)
+      /* ---------- playground ---------- */
+
+      .play {
+        position: relative;
+        background: var(--paper);
+        padding: clamp(56px, 8vw, 112px) var(--gutter);
       }
 
-      document.addEventListener('boop', (event) => {
-        document.getElementById('log').textContent = `boop → ${event.detail.reaction}`
+      h2 {
+        margin: 0;
+        font-weight: 800;
+        font-size: clamp(38px, 5.2vw, 76px);
+        line-height: 0.95;
+        letter-spacing: -0.045em;
+      }
+
+      .play > p {
+        max-width: 46ch;
+        margin: 18px 0 0;
+        font-size: 19px;
+        color: var(--ink-soft);
+      }
+
+      .bench {
+        display: grid;
+        grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: start;
+        margin-top: clamp(32px, 4vw, 56px);
+      }
+
+      .stage {
+        position: sticky;
+        top: 20px;
+      }
+
+      .spot {
+        display: grid;
+        place-items: center;
+        padding: 22px 16px 8px;
+        border-radius: 32px;
+        background: var(--sun);
+      }
+
+      .who {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .who strong {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      .who span {
+        font-size: 15px;
+        color: var(--ink-soft);
+        text-align: right;
+        min-height: 1.5em;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .chips button {
+        font: 600 14px/1 var(--display);
+        padding: 9px 13px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .chips button:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .code {
+        margin-top: 18px;
+        border-radius: 22px;
+        background: var(--ink);
+        color: var(--paper);
+        overflow: hidden;
+      }
+
+      .code-tabs {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 8px 8px 0;
+      }
+
+      .code-tabs button {
+        font: 600 14px/1 var(--display);
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 10px 10px 0 0;
+        background: transparent;
+        color: rgb(255 248 225 / 0.6);
+        cursor: pointer;
+      }
+
+      .code-tabs button[aria-selected='true'] {
+        background: rgb(255 248 225 / 0.12);
+        color: var(--paper);
+      }
+
+      .code-tabs .copy {
+        margin-left: auto;
+        border-radius: 999px;
+        background: var(--sun);
+        color: var(--ink);
+        padding: 8px 12px;
+        margin-bottom: 6px;
+      }
+
+      .code pre {
+        margin: 0;
+        padding: 16px 18px 18px;
+        background: rgb(255 248 225 / 0.12);
+        font: 400 12.5px/1.65 var(--mono);
+        white-space: pre-wrap;
+        word-break: break-word;
+        min-height: 9.5em;
+      }
+
+      .files {
+        margin: 14px 0 0;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      .files a {
+        color: var(--ink);
+        font-weight: 600;
+        text-underline-offset: 3px;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tabs button {
+        font: 700 17px/1 var(--display);
+        padding: 12px 18px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .tabs button span {
+        font-weight: 500;
+        opacity: 0.6;
+        margin-left: 4px;
+      }
+
+      .tabs button[aria-selected='true'] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .cast {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+        gap: 6px;
+        margin-top: 22px;
+      }
+
+      .cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 12px 4px 12px;
+        border-radius: 24px;
+        cursor: pointer;
+        min-height: 150px;
+      }
+
+      .cell:hover {
+        background: rgb(255 206 46 / 0.35);
+      }
+
+      .cell[aria-current='true'] {
+        background: var(--sun);
+        box-shadow: inset 0 0 0 3px var(--ink);
+      }
+
+      .cell b {
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+
+      /* ---------- facts ---------- */
+
+      .facts {
+        background: var(--ink);
+        color: var(--paper);
+        padding: clamp(64px, 9vw, 128px) var(--gutter);
+      }
+
+      .facts p {
+        margin: 0;
+        max-width: 19ch;
+        font-weight: 800;
+        font-size: clamp(36px, 5.6vw, 84px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+      }
+
+      .facts ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 28px clamp(24px, 4vw, 56px);
+        margin: clamp(40px, 5vw, 72px) 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 18px;
+        color: rgb(255 248 225 / 0.78);
+      }
+
+      .facts li strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+        color: var(--sun);
+      }
+
+      /* ---------- footer ---------- */
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px 40px;
+        padding: 36px var(--gutter) 44px;
+        font-size: 15px;
+      }
+
+      footer p {
+        margin: 0;
+        max-width: 62ch;
+      }
+
+      footer nav {
+        display: flex;
+        gap: 20px;
+        font-weight: 700;
+      }
+
+      /* ---------- small screens ---------- */
+
+      @media (max-width: 860px) {
+        .hero-body {
+          grid-template-columns: 1fr;
+          padding-bottom: 150px;
+        }
+
+        .star {
+          order: -1;
+          justify-self: start;
+        }
+
+        .hint {
+          right: -18%;
+        }
+
+        .bench {
+          grid-template-columns: 1fr;
+        }
+
+        .stage {
+          position: static;
+        }
+
+        .peekers peek-mascot:nth-child(n + 6) {
+          display: none;
+        }
+
+        .cast {
+          grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .peekers peek-mascot {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="hero">
+      <div class="bar">
+        <a class="wordmark" href="./">peek-mascot</a>
+        <nav aria-label="Project links">
+          <a href="https://github.com/mnasirayub/peek-mascot">GitHub</a>
+          <a href="https://www.npmjs.com/package/peek-mascot">npm</a>
+        </nav>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <h1>It looks back.</h1>
+          <p class="lead">
+            A little character for the top of your page. It follows the cursor, blinks, dozes off when you ignore
+            it, and reacts when you poke it.
+          </p>
+          <div class="actions">
+            <span class="install">
+              npm i peek-mascot
+              <button type="button" id="copy-install">Copy</button>
+            </span>
+            <a class="ghost" href="#pick">Pick a character</a>
+          </div>
+        </div>
+
+        <div class="star">
+          <peek-mascot id="hero" sheets="./mascots" character="tv" label="TV" size="320"></peek-mascot>
+          <span class="hint" aria-hidden="true">Poke me</span>
+        </div>
+      </div>
+
+      <div class="peekers" id="peekers" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="play" id="pick">
+        <h2>Pick one. Poke it. Take the code.</h2>
+        <p>Sixty-four painted characters, ready to use. Choose one and the snippet on the left updates for it.</p>
+
+        <div class="bench">
+          <div class="stage">
+            <div class="spot">
+              <peek-mascot id="stage" sheets="./mascots" character="fox" size="230"></peek-mascot>
+            </div>
+
+            <div class="who">
+              <strong id="stage-name">fox</strong>
+              <span id="stage-said" aria-live="polite"></span>
+            </div>
+
+            <div class="chips" id="reactions" role="group" aria-label="Show a reaction"></div>
+
+            <div class="code">
+              <div class="code-tabs" role="tablist" aria-label="Framework" id="frameworks">
+                <button type="button" class="copy" id="copy-code">Copy</button>
+              </div>
+              <pre><code id="snippet"></code></pre>
+            </div>
+
+            <p class="files">
+              Its two image files:
+              <a id="file-directions" download>directions</a> and <a id="file-reactions" download>reactions</a>. Put
+              them in a folder your site serves.
+            </p>
+          </div>
+
+          <div>
+            <div class="tabs" role="tablist" aria-label="Kind of character" id="kinds"></div>
+            <div class="cast" id="cast"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="facts" aria-label="What you get">
+        <p>Seven kilobytes. No dependencies. One tag.</p>
+        <ul>
+          <li>
+            <strong>Every framework</strong>
+            One standard custom element, with thin wrappers for React and Vue. Angular and plain HTML use it as it is.
+          </li>
+          <li>
+            <strong>A life of its own</strong>
+            It blinks by itself, falls asleep after 25 seconds without attention, and wakes up startled.
+          </li>
+          <li>
+            <strong>Easy on the page</strong>
+            Any number of mascots share one pointer listener. Tracking is off on touch screens, and reduced motion is
+            respected.
+          </li>
+          <li>
+            <strong>No images needed</strong>
+            Sixteen characters are drawn in code and ship inside the package. Painted sheets are optional.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        The painted characters come from
+        <a href="https://github.com/nilbuild/page-mascot">page-mascot</a> by Kamran Ahmed and are used under its MIT
+        licence. The code of peek-mascot is GPL-3.0.
+      </p>
+      <nav aria-label="Footer links">
+        <a href="https://github.com/mnasirayub/peek-mascot">GitHub</a>
+        <a href="https://www.npmjs.com/package/peek-mascot">npm</a>
+      </nav>
+    </footer>
+
+    <script src="./peek-mascot.global.js"></script>
+    <script>
+      const FULL = './mascots'
+      const SMALL = './mascots/sm'
+
+      const KINDS = {
+        Animals:
+          'bear bunny cat deer dino fox frog hamster hedgehog koala mouse otter owl panda penguin pug raccoon redpanda sheep sloth tiger',
+        People:
+          'afro astronaut bald ballerina beard builder cap chef glasses grandpa granny hijabi nurse pirate scientist sikh skater wizard',
+        Things: 'clockwork crt cube droid drone gearbot knight lantern postbot radio robot rocket scout toaster tv',
+        Styles:
+          'fox-ink fox-sketch fox-riso fox-paper fox-pixel panda-paper granny-paper hijabi-paper knight-paper postbot-paper',
+      }
+
+      const PEEKERS = ['bunny', 'owl', 'cat', 'panda', 'frog', 'hedgehog', 'koala', 'penguin', 'otter', 'tiger']
+      const REACTIONS = ['blink', 'heart', 'sparkle', 'delighted', 'surprised', 'bashful', 'sleepy', 'dizzy']
+
+      const SAID = {
+        heart: 'It answered with a heart.',
+        sparkle: 'It answered with sparkles.',
+        delighted: 'It is delighted.',
+        dizzy: 'Too many pokes. It is dizzy.',
+      }
+
+      const SNIPPETS = {
+        HTML: (name) =>
+          `<script src="https://unpkg.com/peek-mascot"><\/script>\n\n<peek-mascot\n  sheets="/mascots"\n  character="${name}"\n></peek-mascot>`,
+        React: (name) =>
+          `import { PeekMascot } from 'peek-mascot/react'\n\n<PeekMascot\n  sheets="/mascots"\n  character="${name}"\n/>`,
+        Vue: (name) =>
+          `import { PeekMascot } from 'peek-mascot/vue'\n\n<PeekMascot\n  sheets="/mascots"\n  character="${name}"\n/>`,
+        Angular: (name) =>
+          `import 'peek-mascot'\n// schemas: [CUSTOM_ELEMENTS_SCHEMA]\n\n<peek-mascot\n  sheets="/mascots"\n  character="${name}"\n></peek-mascot>`,
+      }
+
+      const $ = (id) => document.getElementById(id)
+      const stage = $('stage')
+      let picked = 'fox'
+      let framework = 'HTML'
+      let kind = 'Animals'
+
+      function mascot(name, size, sheets) {
+        const element = document.createElement('peek-mascot')
+        element.setAttribute('sheets', sheets)
+        element.setAttribute('character', name)
+        element.setAttribute('size', size)
+        return element
+      }
+
+      // Copy buttons say what happened, then go back to what they do.
+      function copyButton(button, text) {
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(text())
+            button.textContent = 'Copied'
+          } catch {
+            button.textContent = 'Press Ctrl+C'
+          }
+          setTimeout(() => (button.textContent = 'Copy'), 1600)
+        })
+      }
+
+      function showSnippet() {
+        $('snippet').textContent = SNIPPETS[framework](picked)
+      }
+
+      function pick(name) {
+        picked = name
+        stage.setAttribute('character', name)
+        $('stage-name').textContent = name
+        $('stage-said').textContent = ''
+        $('file-directions').href = `${FULL}/${name}-directions.webp`
+        $('file-reactions').href = `${FULL}/${name}-reactions.webp`
+        for (const cell of document.querySelectorAll('.cell')) {
+          cell.setAttribute('aria-current', String(cell.dataset.name === name))
+        }
+        showSnippet()
+      }
+
+      // Cells get their mascot only when they come near the viewport, so the page does
+      // not download every sheet up front.
+      const nearby = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue
+            nearby.unobserve(entry.target)
+            entry.target.prepend(mascot(entry.target.dataset.name, 104, SMALL))
+          }
+        },
+        { rootMargin: '300px' },
+      )
+
+      function showKind(name) {
+        kind = name
+        for (const tab of $('kinds').children) tab.setAttribute('aria-selected', String(tab.dataset.kind === name))
+        nearby.disconnect()
+        $('cast').replaceChildren(
+          ...KINDS[name].split(' ').map((character) => {
+            const cell = document.createElement('div')
+            cell.className = 'cell'
+            cell.dataset.name = character
+            cell.setAttribute('aria-current', String(character === picked))
+            const label = document.createElement('b')
+            label.textContent = character
+            cell.append(label)
+            cell.addEventListener('click', () => pick(character))
+            nearby.observe(cell)
+            return cell
+          }),
+        )
+      }
+
+      for (const name of Object.keys(KINDS)) {
+        const tab = document.createElement('button')
+        tab.type = 'button'
+        tab.role = 'tab'
+        tab.dataset.kind = name
+        tab.innerHTML = `${name}<span>${KINDS[name].split(' ').length}</span>`
+        tab.addEventListener('click', () => showKind(name))
+        $('kinds').append(tab)
+      }
+
+      for (const name of Object.keys(SNIPPETS)) {
+        const tab = document.createElement('button')
+        tab.type = 'button'
+        tab.role = 'tab'
+        tab.textContent = name
+        tab.setAttribute('aria-selected', String(name === framework))
+        tab.addEventListener('click', () => {
+          framework = name
+          for (const other of $('frameworks').querySelectorAll('[role=tab]')) {
+            other.setAttribute('aria-selected', String(other === tab))
+          }
+          showSnippet()
+        })
+        $('copy-code').before(tab)
+      }
+
+      for (const reaction of REACTIONS) {
+        const chip = document.createElement('button')
+        chip.type = 'button'
+        chip.textContent = reaction
+        chip.addEventListener('click', () => stage.react(reaction, 1600))
+        $('reactions').append(chip)
+      }
+
+      PEEKERS.forEach((name, index) => {
+        const peeker = mascot(name, 150, SMALL)
+        peeker.style.setProperty('--i', index)
+        $('peekers').append(peeker)
       })
+
+      stage.addEventListener('boop', (event) => {
+        $('stage-said').textContent = SAID[event.detail.reaction] ?? ''
+      })
+
+      copyButton($('copy-install'), () => 'npm i peek-mascot')
+      copyButton($('copy-code'), () => $('snippet').textContent)
+
+      // The big one shrinks on small screens; size is a pixel attribute, not CSS.
+      const narrow = matchMedia('(max-width: 860px)')
+      const fit = () => {
+        $('hero').setAttribute('size', narrow.matches ? 200 : 360)
+        stage.setAttribute('size', narrow.matches ? 190 : 230)
+      }
+      narrow.addEventListener('change', fit)
+      fit()
+
+      showKind(kind)
+      pick(picked)
     </script>
   </body>
 </html>

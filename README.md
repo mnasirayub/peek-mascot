@@ -11,7 +11,7 @@ A tiny character for the top of your page. It watches the cursor, blinks, dozes 
 [![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](package.json)
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-<img src=".github/preview.png" alt="The peek-mascot demo page: a retro TV character at the top and a grid of animals below, all looking toward the cursor" width="820">
+<img src=".github/preview.png" alt="The peek-mascot demo page: the headline It looks back, a retro TV character, and a row of animals peeking over the bottom edge, all looking toward the cursor" width="820">
 
 </div>
 
@@ -208,8 +208,12 @@ npm test            # unit tests
 npm run typecheck
 npm run build       # writes dist/
 npm run size
-npm run demo        # http://127.0.0.1:4173/demo/
+npm run demo        # builds the demo site and serves it at http://127.0.0.1:4173/
 ```
+
+### Deploying the demo
+
+The demo is a static site. `npm run build:site` writes it to `site/`, and `vercel.json` tells Vercel to run that command and serve that folder, so importing this repository in Vercel needs no extra settings.
 
 ## Credits
 
