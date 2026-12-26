@@ -89,7 +89,7 @@
     "type": "git",
     "url": "git+https://github.com/mnasirayub/peek-mascot.git"
   },
-  "homepage": "https://github.com/mnasirayub/peek-mascot#readme",
+  "homepage": "https://peek-mascot.vercel.app",
   "bugs": {
     "url": "https://github.com/mnasirayub/peek-mascot/issues"
   },

@@ -6,12 +6,15 @@
 
 A tiny character for the top of your page. It watches the cursor, blinks, dozes off when ignored and wakes up startled.
 
+[![live demo](https://img.shields.io/badge/demo-peek--mascot.vercel.app-14162e)](https://peek-mascot.vercel.app)
 [![npm](https://img.shields.io/npm/v/peek-mascot?color=cb3837&label=npm)](https://www.npmjs.com/package/peek-mascot)
 [![gzip size](https://img.shields.io/badge/gzip-~7%20KB-2ea44f)](#how-small-is-it)
-[![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](package.json)
-[![license](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](https://github.com/mnasirayub/peek-mascot/blob/main/package.json)
+[![license](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/mnasirayub/peek-mascot/blob/main/LICENSE)
 
-<img src=".github/preview.png" alt="The peek-mascot demo page: a fox character on a soft peach stage with its name in large letters behind it, a code snippet beside it, and a strip of other characters below" width="820">
+<a href="https://peek-mascot.vercel.app"><img src="https://raw.githubusercontent.com/mnasirayub/peek-mascot/main/.github/preview.png" alt="The peek-mascot demo page: a fox character on a soft peach stage with its name in large letters behind it, a code snippet beside it, and a strip of other characters below" width="820"></a>
+
+**[Try the live demo](https://peek-mascot.vercel.app)**
 
 </div>
 
@@ -113,7 +116,7 @@ Or pass the two files directly:
 <peek-mascot directions="/img/me-a.webp" reactions="/img/me-b.webp"></peek-mascot>
 ```
 
-The [`demo/mascots`](demo/mascots) folder has 64 ready-made characters in this format. Image files are **not** in the npm package, so the install stays small: copy the ones you want into your own project.
+The [live demo](https://peek-mascot.vercel.app) shows 64 ready-made characters in this format, each with download links for its two files. They are also in the [`demo/mascots`](https://github.com/mnasirayub/peek-mascot/tree/main/demo/mascots) folder. Image files are **not** in the npm package, so the install stays small: copy the ones you want into your own project.
 
 <details>
 <summary>Sheet layout</summary>
@@ -218,9 +221,9 @@ The demo is a static site. `npm run build:site` writes it to `site/`, and `verce
 ## Credits
 
 - The idea and the two-sheet format come from [page-mascot](https://github.com/nilbuild/page-mascot) by Kamran Ahmed.
-- The painted sprite sheets in [`demo/mascots`](demo/mascots) are from that project and are used under its MIT licence, which is included in that folder as `LICENSE-page-mascot.txt`. Keep that file with the images wherever you copy them.
+- The painted sprite sheets in [`demo/mascots`](https://github.com/mnasirayub/peek-mascot/tree/main/demo/mascots) are from that project and are used under its MIT licence, which is included in that folder as `LICENSE-page-mascot.txt`. Keep that file with the images wherever you copy them.
 - The code of this package and the sixteen code-drawn characters are original.
 
 ## License
 
-The code is licensed under [GPL-3.0](LICENSE). The artwork in `demo/mascots` is MIT licensed by its author, as described above.
+The code is licensed under [GPL-3.0](https://github.com/mnasirayub/peek-mascot/blob/main/LICENSE). The artwork in `demo/mascots` is MIT licensed by its author, as described above.
