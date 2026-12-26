@@ -12,7 +12,7 @@ A tiny character for the top of your page. It watches the cursor, blinks, dozes 
 [![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](https://github.com/mnasirayub/peek-mascot/blob/main/package.json)
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/mnasirayub/peek-mascot/blob/main/LICENSE)
 
-<a href="https://peek-mascot.vercel.app"><img src="https://raw.githubusercontent.com/mnasirayub/peek-mascot/main/.github/preview.png" alt="The peek-mascot demo page: a fox character on a soft peach stage with its name in large letters behind it, a code snippet beside it, and a strip of other characters below" width="820"></a>
+<a href="https://peek-mascot.vercel.app"><img src="https://raw.githubusercontent.com/mnasirayub/peek-mascot/main/.github/preview.png" alt="The peek-mascot demo page: a retro TV character on a soft stage with its name in large letters behind it, a code snippet beside it, and a strip of other characters below" width="820"></a>
 
 **[Try the live demo](https://peek-mascot.vercel.app)**
 
@@ -39,7 +39,7 @@ npm i peek-mascot
 ```html
 <script src="https://unpkg.com/peek-mascot"></script>
 
-<peek-mascot character="fox"></peek-mascot>
+<peek-mascot character="tv"></peek-mascot>
 ```
 
 ### React (18 and 19)
@@ -48,7 +48,7 @@ npm i peek-mascot
 import { PeekMascot } from 'peek-mascot/react'
 
 export function Header() {
-  return <PeekMascot character="panda" size={160} onBoop={(reaction) => console.log(reaction)} />
+  return <PeekMascot character="tv" size={160} onBoop={(reaction) => console.log(reaction)} />
 }
 ```
 
@@ -62,7 +62,7 @@ import { PeekMascot } from 'peek-mascot/vue'
 </script>
 
 <template>
-  <PeekMascot character="bunny" :size="160" @boop="(reaction) => console.log(reaction)" />
+  <PeekMascot character="tv" :size="160" @boop="(reaction) => console.log(reaction)" />
 </template>
 ```
 
@@ -79,7 +79,7 @@ import 'peek-mascot'
   selector: 'app-header',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<peek-mascot character="koala" [size]="160" (boop)="onBoop($event)"></peek-mascot>`,
+  template: `<peek-mascot character="tv" [size]="160" (boop)="onBoop($event)"></peek-mascot>`,
 })
 export class HeaderComponent {
   onBoop(event: BoopEvent) {
