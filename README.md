@@ -11,7 +11,7 @@ A tiny character for the top of your page. It watches the cursor, blinks, dozes 
 [![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](package.json)
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-<img src=".github/preview.png" alt="The peek-mascot demo page: the headline It looks back, a retro TV character, and a row of animals peeking over the bottom edge, all looking toward the cursor" width="820">
+<img src=".github/preview.png" alt="The peek-mascot demo page: a fox character on a soft peach stage with its name in large letters behind it, a code snippet beside it, and a strip of other characters below" width="820">
 
 </div>
 
