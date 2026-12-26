@@ -12,7 +12,7 @@ A tiny character for the top of your page. It watches the cursor, blinks, dozes 
 [![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](https://github.com/mnasirayub/peek-mascot/blob/main/package.json)
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/mnasirayub/peek-mascot/blob/main/LICENSE)
 
-<a href="https://peek-mascot.vercel.app"><img src="https://raw.githubusercontent.com/mnasirayub/peek-mascot/main/.github/preview.png" alt="The peek-mascot demo page: a retro TV character on a soft stage with its name in large letters behind it, a code snippet beside it, and a strip of other characters below" width="820"></a>
+<a href="https://peek-mascot.vercel.app"><img src="https://raw.githubusercontent.com/mnasirayub/peek-mascot/main/.github/demo.png" alt="The peek-mascot demo page: a retro TV character on a soft stage with its name in large letters behind it, a code snippet beside it, and a strip of other characters below" width="820"></a>
 
 **[Try the live demo](https://peek-mascot.vercel.app)**
 
