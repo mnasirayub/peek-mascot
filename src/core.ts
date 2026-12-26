@@ -1,0 +1,5 @@
+export { define, TAG } from './element.js'
+export type { BoopEvent, PeekMascotElement } from './element.js'
+export { characterNames, getCharacter, registerCharacter, renderSvg } from './characters.js'
+export type { Character, Ears } from './characters.js'
+export type { Reaction } from './boop.js'

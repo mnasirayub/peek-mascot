@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>peek-mascot demo</title>
+    <style>
+      :root {
+        --ink: #1b1a22;
+        --paper: #f6f4ef;
+        --card: #ffffff;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      main { max-width: 920px; margin: 0 auto; padding: 56px 16px 96px; }
+      h1 { font: 700 44px/1.1 ui-monospace, 'Cascadia Code', Consolas, monospace; letter-spacing: -0.03em; margin: 8px 0 12px; }
+      p.lead { max-width: 46ch; font-size: 19px; color: #5d5a66; margin: 0 0 40px; }
+      h2 { font-size: 22px; margin: 48px 0 16px; }
+      h2 small { font-weight: 400; font-size: 14px; color: #5d5a66; }
+      .card { cursor: pointer; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+      .card {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 14px 8px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        box-shadow: 0 1px 0 rgb(0 0 0 / 0.05);
+      }
+      .card code { font-size: 13px; color: #5d5a66; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      button.act {
+        font: inherit;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgb(0 0 0 / 0.15);
+        background: var(--card);
+        cursor: pointer;
+      }
+      button.act:hover { border-color: rgb(0 0 0 / 0.4); }
+      #log { font: 13px ui-monospace, Consolas, monospace; color: #5d5a66; min-height: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <peek-mascot id="hero" sheets="./mascots" character="tv" size="200"></peek-mascot>
+      <h1>peek-mascot</h1>
+      <p class="lead">A tiny mascot that watches your cursor. Move the pointer around, then poke one. Poke it four times fast.</p>
+
+      <h2>Painted characters <small>(sprite sheets, <code>sheets="./mascots"</code>)</small></h2>
+      <div class="grid" id="painted"></div>
+
+      <h2>Styles</h2>
+      <div class="grid" id="styles"></div>
+
+      <h2>Reactions</h2>
+      <div class="row" id="reactions"></div>
+      <p id="log"></p>
+
+    </main>
+
+    <script src="../dist/peek-mascot.global.js"></script>
+    <script>
+      const PAINTED = 'bear bunny cat deer dino fox frog hamster hedgehog koala mouse otter owl panda penguin pug raccoon redpanda sheep sloth tiger afro astronaut bald ballerina beard builder cap chef glasses grandpa granny hijabi nurse pirate scientist sikh skater wizard clockwork crt cube drone gearbot knight lantern postbot radio robot droid rocket scout toaster tv'.split(' ')
+      const STYLES = ['fox', 'fox-ink', 'fox-sketch', 'fox-riso', 'fox-paper', 'fox-pixel', 'panda-paper', 'granny-paper', 'hijabi-paper', 'knight-paper', 'postbot-paper']
+      const paint = (target, names) => {
+        for (const name of names) {
+          const card = document.createElement('div')
+          card.className = 'card'
+          card.innerHTML = '<peek-mascot sheets="./mascots" character="' + name + '" size="104"></peek-mascot><code>' + name + '</code>'
+          card.addEventListener('click', () => {
+            hero.setAttribute('sheets', './mascots')
+            hero.setAttribute('character', name)
+          })
+          document.getElementById(target).append(card)
+        }
+      }
+
+      const hero = document.getElementById('hero')
+      paint('painted', PAINTED)
+      paint('styles', STYLES)
+      const row = document.getElementById('reactions')
+      for (const reaction of ['blink', 'heart', 'sparkle', 'delighted', 'dizzy', 'sleepy', 'surprised', 'bashful']) {
+        const button = document.createElement('button')
+        button.className = 'act'
+        button.textContent = reaction
+        button.addEventListener('click', () => hero.react(reaction, 1600))
+        row.append(button)
+      }
+
+      document.addEventListener('boop', (event) => {
+        document.getElementById('log').textContent = `boop → ${event.detail.reaction}`
+      })
+    </script>
+  </body>
+</html>
